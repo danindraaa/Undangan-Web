@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Alex Brush", Georgia, cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Enchanted Javanese Waterfall, Sepia Forest & Pastel Botanical Palette */
+  --color-espresso-950: #2b1b17;
+  --color-espresso-900: #3d2620;
+  --color-espresso-800: #4f312a;
+  --color-espresso-700: #634138;
+  --color-sepia-500: #9d7e6c;
+  --color-sepia-400: #b79b89;
+  --color-mist-500: #6f969c;
+  --color-mist-300: #a6c2c5;
+  --color-gold-400: #d5b27c;
+  --color-cream-100: #efe7dc;
+  --color-cream-50: #f8f3ec;
+  --color-pastel-lavender: #9c7bb3;
+  --color-pastel-rose: #d98ca3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-espresso-900);
+    background-color: var(--color-espresso-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid #d5b27c;
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: #9e3a3a;
+  }
+}
+
+/* Native Modal Dialog best practices (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(92vw, 48rem);
+  max-height: 90dvh;
+  border: none;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: rgba(31, 19, 16, 0.84);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.25s ease-out,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+}
+
+/* Subtle vintage parchment texture */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(79, 49, 42, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(111, 150, 156, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Subtle Batik Kawung sky watermark pattern */
+.batik-sky-pattern {
+  background-image: radial-gradient(circle at center, rgba(160, 128, 102, 0.22) 2px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+/* ========================================================
+   CINEMATIC ENCHANTED FOREST -> WATERFALL & JOGLO ANIMATIONS
+   (Matches reference video 00:00 -> 00:19)
+   ======================================================== */
+
+/* 1. Foreground dense sepia trees parting left, right & down */
+@keyframes treePartLeft {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.15);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(-55%, -6%, 0) scale(1.22);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-115%, -10%, 0) scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes treePartRight {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.15);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(55%, -6%, 0) scale(1.22);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(115%, -10%, 0) scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes treePartBottom {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.1);
+    opacity: 1;
+  }
+  60% {
+    transform: translate3d(0, 48%, 0) scale(1.18);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 110%, 0) scale(1.28);
+    opacity: 0;
+  }
+}
+
+/* 2. Camera pullback from close-up Joglo/Waterfall to full panorama (00:02 -> 00:05) */
+@keyframes panoramaPullback {
+  0% {
+    transform: scale(1.34) translateY(4%);
+  }
+  45% {
+    transform: scale(1.14) translateY(1.5%);
+  }
+  100% {
+    transform: scale(1) translateY(0%);
+  }
+}
+
+/* 3. Royal Payung Agung umbrellas & Pastel Floral Garden rising smoothly (00:04 -> 00:06) */
+@keyframes payungRiseLeft {
+  0% {
+    transform: translate3d(-44px, 34px, 0) scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes payungRiseRight {
+  0% {
+    transform: translate3d(44px, 34px, 0) scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gardenRise {
+  0% {
+    transform: translate3d(0, 48px, 0) scale(1.04);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 4. Ethereal mist-to-sharp ink text reveal (00:06 -> 00:07: "The Wedding of / Viona & Vicky") */
+@keyframes mistyTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+    filter: blur(12px);
+  }
+  65% {
+    opacity: 0.92;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes mistGlowBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 5. Living Ambience: Waterfall shimmer, swaying meadow & umbrellas, floating Batik Kawung, butterflies */
+@keyframes waterfallFlow {
+  0% {
+    transform: translateY(-22%);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(24%);
+    opacity: 0.2;
+  }
+}
+
+@keyframes kawungGlowSpin {
+  0% {
+    transform: translateY(-6px) rotate(0deg) scale(0.94);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(8px) rotate(45deg) scale(1.06);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-6px) rotate(90deg) scale(0.94);
+    opacity: 0.35;
+  }
+}
+
+@keyframes payungSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes floralSway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(0.8deg);
+  }
+}
+
+@keyframes butterflyFlight {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-10deg) scale(0.85);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.95;
+  }
+  48% {
+    transform: translate3d(var(--bx1, 34px), var(--by1, -48px), 0) rotate(12deg) scale(1);
+    opacity: 0.98;
+  }
+  84% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--bx2, -18px), var(--by2, -108px), 0) rotate(-8deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes wingFlap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.32);
+  }
+}
+
+@keyframes canopyBreath {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.025) translateY(-3px);
+  }
+}
+
+@keyframes gentleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Opt-in motion respecting prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-tree-part-left {
+    animation: treePartLeft 2.15s cubic-bezier(0.36, 0.04, 0.24, 1) forwards;
+  }
+  .animate-tree-part-right {
+    animation: treePartRight 2.15s cubic-bezier(0.36, 0.04, 0.24, 1) forwards;
+  }
+  .animate-tree-part-bottom {
+    animation: treePartBottom 1.95s cubic-bezier(0.36, 0.04, 0.24, 1) forwards;
+  }
+  .animate-panorama-pullback {
+    animation: panoramaPullback 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-payung-left {
+    animation: payungRiseLeft 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+  }
+  .animate-payung-right {
+    animation: payungRiseRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+  }
+  .animate-garden-rise {
+    animation: gardenRise 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.65s both;
+  }
+  .animate-mist-title {
+    animation: mistyTitleReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 2.2s) both;
+  }
+  .animate-mist-glow {
+    animation: mistGlowBloom 1.6s ease-out 2s both;
+  }
+  .animate-waterfall {
+    animation: waterfallFlow var(--dur, 2.4s) linear var(--delay, 0s) infinite;
+  }
+  .animate-kawung-glow {
+    animation: kawungGlowSpin var(--dur, 7.5s) ease-in-out var(--delay, 0s) infinite;
+  }
+  .animate-payung-sway {
+    transform-origin: bottom center;
+    animation: payungSway 5.6s ease-in-out infinite;
+  }
+  .animate-floral-sway {
+    transform-origin: bottom center;
+    animation: floralSway 6.2s ease-in-out infinite;
+  }
+  .animate-butterfly-flight {
+    animation: butterflyFlight var(--dur, 7.2s) ease-in-out var(--delay, 0s) infinite;
+  }
+  .animate-wing {
+    transform-origin: center;
+    animation: wingFlap 0.34s ease-in-out infinite;
+  }
+  .animate-canopy-breath {
+    animation: canopyBreath 7s ease-in-out infinite;
+  }
+  .animate-disc-spin {
+    animation: gentleSpin 7s linear infinite;
+  }
+  .animate-scroll-dot {
+    animation: scrollDot 2s ease-in-out infinite;
+  }
+
+  /* Smooth, unmistakable scroll/slide-in reveals triggered via IntersectionObserver */
+  .reveal-item {
+    will-change: transform, opacity;
+    transition:
+      opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      filter 0.78s ease-out var(--reveal-delay, 0ms);
+  }
+
+  .reveal-hidden-up {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.95);
+    filter: blur(4px);
+  }
+
+  .reveal-hidden-zoom {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.82);
+    filter: blur(5px);
+  }
+
+  .reveal-hidden-left {
+    opacity: 0;
+    transform: translate3d(-52px, 16px, 0);
+    filter: blur(3px);
+  }
+
+  .reveal-hidden-right {
+    opacity: 0;
+    transform: translate3d(52px, 16px, 0);
+    filter: blur(3px);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: none;
+  }
+}
+
+/* Pause decorative ambient animations when user clicks Pause Motion (WCAG 2.2.2) */
+.motion-paused .animate-waterfall,
+.motion-paused .animate-kawung-glow,
+.motion-paused .animate-payung-sway,
+.motion-paused .animate-floral-sway,
+.motion-paused .animate-butterfly-flight,
+.motion-paused .animate-wing,
+.motion-paused .animate-canopy-breath,
+.motion-paused .animate-scroll-dot {
+  animation-play-state: paused !important;
+}
