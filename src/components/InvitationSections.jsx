@@ -12,7 +12,6 @@ import {
   Instagram,
   MapPin,
   MessageCircle,
-  RotateCcw,
   Send,
   Sparkles,
   Users,
@@ -1110,7 +1109,7 @@ export function RsvpAndWishesSection({ weddingData, defaultGuestName }) {
 /**
  * SECTION 10: Closing Section
  */
-export function ClosingSection({ couple, onReplayIntro }) {
+export function ClosingSection({ couple }) {
   return (
     <footer className="relative overflow-clip bg-gradient-to-b from-[#4f392d] via-[#463126] to-[#36231b] px-6 pt-16 pb-36 text-center text-[#f5ede4]">
       <BatikPatternBackdrop light={true} />
@@ -1145,15 +1144,6 @@ export function ClosingSection({ couple, onReplayIntro }) {
         <p className="mt-2 font-serif text-sm tracking-widest text-[#e6d5c4]">
           {couple.hashtag}
         </p>
-
-        <button
-          type="button"
-          onClick={onReplayIntro}
-          className="mt-7 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#e6d5c4]/45 bg-[#3e2620]/75 px-4 py-2 text-xs text-[#f2e6da] transition hover:bg-[#3e2620]"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          <span>Putar Ulang Animasi Pembuka</span>
-        </button>
       </RevealSection>
 
       <PastelFloralGarden className="absolute inset-x-0 bottom-0 z-20" />

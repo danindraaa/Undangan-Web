@@ -15,7 +15,6 @@ import {
   RsvpAndWishesSection,
   WeddingGiftSection,
 } from './components/InvitationSections';
-import { FloatingControls } from './components/FloatingControls';
 import {
   KawungMotif,
   PastelFloralGarden,
@@ -45,7 +44,6 @@ export default function App() {
   const [opened, setOpened] = useState(false);
   const [exitingCover, setExitingCover] = useState(false);
   const [animKey, setAnimKey] = useState(1);
-  const [activeSection, setActiveSection] = useState('hero');
 
   const audioRef = useRef(null);
   const stageRef = useRef(null);
@@ -56,29 +54,6 @@ export default function App() {
       audioRef.current?.destroy();
     };
   }, []);
-
-  // Track active section while scrolling for bottom navigation highlight
-  useEffect(() => {
-    if (!opened) return;
-    const sectionIds = ['hero', 'mempelai', 'acara', 'galeri', 'rsvp'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [opened]);
 
   const handleOpenInvitation = async () => {
     setExitingCover(true);
@@ -101,13 +76,6 @@ export default function App() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
-
-  const handleReplayIntro = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    window.setTimeout(() => {
-      setAnimKey((k) => k + 1);
-    }, 400);
   };
 
   return (
@@ -244,15 +212,7 @@ export default function App() {
               defaultGuestName={guestName}
             />
 
-            <ClosingSection
-              couple={weddingData.couple}
-              onReplayIntro={handleReplayIntro}
-            />
-
-            <FloatingControls
-              activeSection={activeSection}
-              onNavigate={handleNavigate}
-            />
+            <ClosingSection couple={weddingData.couple} />
           </>
         )}
       </main>
