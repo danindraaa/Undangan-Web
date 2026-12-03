@@ -100,18 +100,18 @@ export const weddingData = {
     gallery: [
       {
         src: '/images/waterfall-joglo-scene.jpg',
-        alt: 'Ilustrasi Air Terjun dan Rumah Joglo klasik Jawa',
-        caption: 'Nuansa Adat Jawa — Air Terjun & Joglo',
+        alt: 'Ilustrasi Air Terjun dan Pendopo bernuansa klasik',
+        caption: 'Air Terjun & Pendopo',
       },
       {
         src: '/images/gebyok-arch.jpg',
-        alt: 'Gebyok ukir kayu jati khas adat Jawa',
-        caption: 'Keagungan Ukir Gebyok Jawa',
+        alt: 'Ukiran kayu jati klasik',
+        caption: 'Ukiran Kayu Klasik',
       },
       {
         src: '',
         variant: 'couple',
-        alt: 'Potret studio Viona dan Vicky berbusana adat Jawa sogan',
+        alt: 'Potret Viona dan Vicky',
         caption: 'Viona & Vicky',
       },
       {

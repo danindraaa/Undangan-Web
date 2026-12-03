@@ -45,8 +45,6 @@ export default function App() {
   const [opened, setOpened] = useState(false);
   const [exitingCover, setExitingCover] = useState(false);
   const [animKey, setAnimKey] = useState(1);
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [isMotionPaused, setIsMotionPaused] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   const audioRef = useRef(null);
@@ -85,10 +83,9 @@ export default function App() {
   const handleOpenInvitation = async () => {
     setExitingCover(true);
 
-    // Putar musik lembut secara otomatis saat tombol Buka Undangan diklik
+    // Putar musik otomatis saat tombol Buka Undangan diklik
     if (audioRef.current) {
-      const playing = await audioRef.current.play();
-      setIsMusicPlaying(playing);
+      await audioRef.current.play();
     }
 
     window.setTimeout(() => {
@@ -97,12 +94,6 @@ export default function App() {
       setAnimKey((k) => k + 1);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }, 360);
-  };
-
-  const handleToggleMusic = async () => {
-    if (!audioRef.current) return;
-    const playing = await audioRef.current.toggle();
-    setIsMusicPlaying(playing);
   };
 
   const handleNavigate = (sectionId) => {
@@ -129,11 +120,7 @@ export default function App() {
         />
       )}
 
-      <div
-        className={`min-h-dvh w-full bg-[#3d2d24] lg:grid lg:grid-cols-[1fr_460px] ${
-          isMotionPaused ? 'motion-paused' : ''
-        }`}
-      >
+      <div className="min-h-dvh w-full bg-[#3d2d24] lg:grid lg:grid-cols-[1fr_460px]">
       {/* DESKTOP LEFT PANEL: Fixed Atmospheric Javanese Waterfall & Joglo Showcase */}
       <aside
         aria-label="Ringkasan Undangan"
@@ -153,7 +140,7 @@ export default function App() {
         <div className="relative z-10 flex flex-col items-center">
           <KawungMotif className="h-12 w-12 opacity-90" />
           <p className="mt-3 text-xs tracking-[0.34em] uppercase text-[#e9dac8]/90">
-            Undangan Pernikahan Adat Jawa
+            Undangan Pernikahan
           </p>
         </div>
 
@@ -263,11 +250,6 @@ export default function App() {
             />
 
             <FloatingControls
-              isMusicPlaying={isMusicPlaying}
-              musicTitle={weddingData.music.title}
-              onToggleMusic={handleToggleMusic}
-              isMotionPaused={isMotionPaused}
-              onToggleMotion={() => setIsMotionPaused((p) => !p)}
               activeSection={activeSection}
               onNavigate={handleNavigate}
             />
